@@ -1,16 +1,49 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>nahh you cant launch here</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Denied</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #0d1117;
+            color: #f85149;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #8b949e;
+            font-size: 1.1rem;
+        }
+    </style>
 </head>
 <body>
-    <h1>launching script...</h1>
+    <div id="status">
+        <h1>Launching script...</h1>
+    </div>
+
+    <!-- Ваш Lua-код хранится здесь и не отображается на экране -->
+    <script type="text/plain" id="lua-payload">
+        print("work")
+    </script>
+
     <script>
         if (typeof game === 'undefined' && typeof window.roblox === 'undefined') {
-            document.body.innerHTML = "<h2>fuck you.</h2>";
+            document.getElementById('status').innerHTML = `
+                <h1>403 | Browser Blocked</h1>
+                <p>This script can only be executed inside a Roblox Executor.</p>
+            `;
         }
     </script>
-    <script src="script.lua" type="application/lua"></script>
 </body>
 </html>
